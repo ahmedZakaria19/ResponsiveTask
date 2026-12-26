@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class BmiCalculator {
@@ -11,40 +12,40 @@ class BmiCalculator {
   }
 
   String calculateBMI() {
-    return bmi.toStringAsFixed(1); 
+    return bmi.toStringAsFixed(1);
   }
 
   String getResult() {
     if (bmi >= 30) {
-      return 'Obese';
+      return 'obese'.tr();
     } else if (bmi >= 25) {
-      return 'Overweight';
+      return 'overweight'.tr();
     } else if (bmi >= 18.5) {
-      return 'Normal';
+      return 'normal'.tr();
     } else {
-      return 'Underweight';
+      return 'underweight'.tr();
     }
   }
 
   Color getResultColor() {
     if (bmi >= 25) {
-      return  Colors.red; 
+      return Colors.red;
     } else if (bmi >= 18.5) {
-      return  Colors.green; 
+      return Colors.green;
     } else {
-      return Colors.amber; 
+      return Colors.amber;
     }
   }
 
   String getDescription() {
     if (bmi >= 30) {
-      return 'You have a much higher than normal body weight. Try to exercise more and follow a healthy diet.';
+      return 'obese_desc'.tr();
     } else if (bmi >= 25) {
-      return 'You have a higher than normal body weight. Try to exercise more.';
+      return 'overweight_desc'.tr();
     } else if (bmi >= 18.5) {
-      return 'You Have a Normal Body Weight, Good Job.';
+      return 'normal_desc'.tr();
     } else {
-      return 'You have a lower than normal body weight. You can eat a bit more.';
+      return 'underweight_desc'.tr();
     }
   }
 }

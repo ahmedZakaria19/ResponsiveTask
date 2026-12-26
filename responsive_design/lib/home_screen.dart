@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:responsive_design/bmi_calculator.dart';
 import 'package:responsive_design/result_screen.dart';
@@ -14,33 +15,47 @@ class _HomeScreenState extends State<HomeScreen> {
   int weight = 60;
   int age = 26;
   String sex = "Male";
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFF1C2135),
+      backgroundColor: const Color(0xFF1C2135),
       appBar: AppBar(
         title: Text(
-          "BMI Calculator",
-          style: TextStyle(
+          "app_title".tr(),
+          style: const TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w600,
             color: Colors.white,
           ),
         ),
+        actions: [
+          IconButton(
+            onPressed: () {
+              if (context.locale.languageCode == 'ar') {
+                context.setLocale(const Locale('en'));
+              } else {
+                context.setLocale(const Locale('ar'));
+              }
+            },
+            icon: const Icon(Icons.translate, color: Colors.white),
+          ),
+        ],
         centerTitle: true,
-        backgroundColor: Color(0xFF24263B),
+        backgroundColor: const Color(0xFF24263B),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 20),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               Row(
                 children: [
                   SexCard(
                     sex: 'Male',
+                    label: 'male'.tr(),
                     isSelected: sex == "Male",
                     onTap: () {
                       setState(() {
@@ -48,9 +63,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       });
                     },
                   ),
-                  SizedBox(width: 10),
+                  const SizedBox(width: 10),
                   SexCard(
                     sex: 'Female',
+                    label: 'female'.tr(),
                     isSelected: sex == "Female",
                     onTap: () {
                       setState(() {
@@ -60,36 +76,40 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ],
               ),
-              SizedBox(height: 25),
+              const SizedBox(height: 25),
               Container(
                 width: double.infinity,
-                padding: EdgeInsets.symmetric(vertical: 20),
+                padding: const EdgeInsets.symmetric(vertical: 20),
                 decoration: BoxDecoration(
-                  color: Color(0xFF333244),
+                  color: const Color(0xFF333244),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      "Height",
-                      style: TextStyle(fontSize: 20, color: Color(0xFF8B8C9E)),
+                      "height".tr(),
+                      style: const TextStyle(
+                        fontSize: 20,
+                        color: Color(0xFF8B8C9E),
+                      ),
                     ),
-                    SizedBox(height: 5),
+                    const SizedBox(height: 5),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
                           "${height.toInt()}",
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 40,
                             fontWeight: FontWeight.w700,
                             color: Colors.white,
                           ),
                         ),
+                        const SizedBox(width: 4),
                         Text(
-                          "cm",
-                          style: TextStyle(
+                          "cm".tr(),
+                          style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w500,
                             color: Colors.white,
@@ -100,7 +120,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     Slider(
                       min: 100,
                       max: 250,
-                      activeColor: Color(0xFFE83D67),
+                      activeColor: const Color(0xFFE83D67),
                       value: height,
                       onChanged: (v) {
                         setState(() {
@@ -111,12 +131,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 ),
               ),
-              SizedBox(height: 25),
+              const SizedBox(height: 25),
               Row(
                 children: [
                   CounterCard(
                     value: weight,
-                    lable: 'Weight',
+                    lable: 'weight'.tr(),
                     onIncrement: () {
                       setState(() {
                         weight++;
@@ -128,10 +148,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       });
                     },
                   ),
-                  SizedBox(width: 9),
+                  const SizedBox(width: 9),
                   CounterCard(
                     value: age,
-                    lable: "Age",
+                    lable: "age".tr(),
                     onIncrement: () {
                       setState(() {
                         age++;
@@ -145,7 +165,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ],
               ),
-              SizedBox(height: 27),
+              const SizedBox(height: 27),
               InkWell(
                 onTap: () {
                   BmiCalculator calc = BmiCalculator(
@@ -166,15 +186,15 @@ class _HomeScreenState extends State<HomeScreen> {
                 },
                 child: Container(
                   width: double.infinity,
-                  padding: EdgeInsets.symmetric(vertical: 20),
+                  padding: const EdgeInsets.symmetric(vertical: 20),
                   decoration: BoxDecoration(
-                    color: Color(0xFFE83D67),
+                    color: const Color(0xFFE83D67),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Center(
-                    child: const Text(
-                      "Calculate",
-                      style: TextStyle(
+                    child: Text(
+                      "calculate".tr(),
+                      style: const TextStyle(
                         fontSize: 32,
                         fontWeight: FontWeight.w600,
                         color: Colors.white,
@@ -183,7 +203,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
               ),
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
             ],
           ),
         ),
@@ -210,9 +230,9 @@ class CounterCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 20),
+        padding: const EdgeInsets.symmetric(vertical: 20),
         decoration: BoxDecoration(
-          color: Color(0xFF24263B),
+          color: const Color(0xFF24263B),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
@@ -220,7 +240,7 @@ class CounterCard extends StatelessWidget {
           children: [
             Text(
               lable,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w300,
                 color: Color(0xFF8B8C9E),
@@ -228,7 +248,7 @@ class CounterCard extends StatelessWidget {
             ),
             Text(
               "$value",
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 40,
                 fontWeight: FontWeight.w700,
                 color: Colors.white,
@@ -241,30 +261,26 @@ class CounterCard extends StatelessWidget {
                   width: 36,
                   height: 36,
                   decoration: BoxDecoration(
-                    color: Color(0xFF8B8C9E),
+                    color: const Color(0xFF8B8C9E),
                     borderRadius: BorderRadius.circular(50),
                   ),
                   child: IconButton(
                     padding: EdgeInsets.zero,
-                    onPressed: () {
-                      onDecrement();
-                    },
-                    icon: Icon(Icons.remove, color: Colors.white, size: 20),
+                    onPressed: onDecrement,
+                    icon: const Icon(Icons.remove, color: Colors.white, size: 20),
                   ),
                 ),
                 Container(
                   width: 36,
                   height: 36,
                   decoration: BoxDecoration(
-                    color: Color(0xFF8B8C9E),
+                    color: const Color(0xFF8B8C9E),
                     borderRadius: BorderRadius.circular(50),
                   ),
                   child: IconButton(
                     padding: EdgeInsets.zero,
-                    onPressed: () {
-                      onIncrement();
-                    },
-                    icon: Icon(Icons.add, color: Colors.white, size: 20),
+                    onPressed: onIncrement,
+                    icon: const Icon(Icons.add, color: Colors.white, size: 20),
                   ),
                 ),
               ],
@@ -280,26 +296,30 @@ class SexCard extends StatelessWidget {
   const SexCard({
     super.key,
     required this.sex,
+    required this.label,
     required this.isSelected,
     required this.onTap,
   });
+
   final String sex;
+  final String label;
   final bool isSelected;
   final VoidCallback onTap;
+
   @override
   Widget build(BuildContext context) {
     return Expanded(
       child: InkWell(
         onTap: onTap,
         child: Container(
-          padding: EdgeInsets.symmetric(vertical: 20),
+          padding: const EdgeInsets.symmetric(vertical: 20),
           decoration: BoxDecoration(
             border: Border.all(
               color: isSelected ? const Color(0xFFE83D67) : Colors.transparent,
               width: 2,
             ),
             borderRadius: BorderRadius.circular(12),
-            color: Color(0xFF24263B),
+            color: const Color(0xFF24263B),
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -309,10 +329,10 @@ class SexCard extends StatelessWidget {
                 color: Colors.white,
                 size: 80,
               ),
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
               Text(
-                sex,
-                style: TextStyle(fontSize: 20, color: Color(0xFF8B8C9E)),
+                label,
+                style: const TextStyle(fontSize: 20, color: Color(0xFF8B8C9E)),
               ),
             ],
           ),

@@ -1,0 +1,20 @@
+{
+  "app_title": "BMI Calculator",
+  "male": "Male",
+  "female": "Female",
+  "height": "Height",
+  "cm": "cm",
+  "weight": "Weight",
+  "age": "Age",
+  "calculate": "Calculate",
+  "your_result": "Your Result",
+  "re_calculate": "Re - Calculate",
+  "obese": "Obese",
+  "overweight": "Overweight",
+  "normal": "Normal",
+  "underweight": "Underweight",
+  "obese_desc": "You have a much higher than normal body weight. Try to exercise more and follow a healthy diet.",
+  "overweight_desc": "You have a higher than normal body weight. Try to exercise more.",
+  "normal_desc": "You Have a Normal Body Weight, Good Job.",
+  "underweight_desc": "You have a lower than normal body weight. You can eat a bit more."
+}

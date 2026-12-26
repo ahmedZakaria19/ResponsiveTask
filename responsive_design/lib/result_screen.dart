@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class ResultScreen extends StatelessWidget {
@@ -20,8 +21,8 @@ class ResultScreen extends StatelessWidget {
       backgroundColor: const Color(0xFF1C2135),
       appBar: AppBar(
         title: Text(
-          "BMI Calculator",
-          style: TextStyle(
+          "app_title".tr(),
+          style: const TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w600,
             color: Colors.white,
@@ -32,24 +33,24 @@ class ResultScreen extends StatelessWidget {
       ),
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 25),
+              const SizedBox(height: 25),
               Text(
-                "Your Result",
-                style: TextStyle(
+                "your_result".tr(),
+                style: const TextStyle(
                   fontSize: 40,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
                 ),
               ),
-              SizedBox(height: 25),
+              const SizedBox(height: 25),
               Expanded(
                 child: Container(
                   width: double.infinity,
-                  padding: EdgeInsets.symmetric(horizontal: 35),
+                  padding: const EdgeInsets.symmetric(horizontal: 35),
                   decoration: BoxDecoration(
                     color: const Color(0xFF333244),
                     borderRadius: BorderRadius.circular(12),
@@ -68,7 +69,7 @@ class ResultScreen extends StatelessWidget {
                       ),
                       Text(
                         bmiResult,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 64,
                           fontWeight: FontWeight.w700,
                           color: Colors.white,
@@ -77,17 +78,17 @@ class ResultScreen extends StatelessWidget {
                       Text(
                         description,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w500,
-                          color: const Color(0xFF8B8C9E),
+                          color: Color(0xFF8B8C9E),
                         ),
                       ),
                     ],
                   ),
                 ),
               ),
-              SizedBox(height: 25),
+              const SizedBox(height: 25),
               InkWell(
                 onTap: () {
                   Navigator.pop(context);
@@ -101,8 +102,8 @@ class ResultScreen extends StatelessWidget {
                   ),
                   child: Center(
                     child: Text(
-                      "Re - Calculate",
-                      style: TextStyle(
+                      "re_calculate".tr(),
+                      style: const TextStyle(
                         fontSize: 32,
                         fontWeight: FontWeight.w600,
                         color: Colors.white,
@@ -111,7 +112,7 @@ class ResultScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
             ],
           ),
         ),
