@@ -1,38 +1,47 @@
-# BMI Calculator 🧮
+# BMI Calculator (responsive_design)
 
-A clean, responsive **Body Mass Index (BMI) Calculator** built with **Flutter**, designed to adapt smoothly across both **Mobile** and **Web** screens.
+A clean, dark-themed **BMI Calculator** built with **Flutter**, featuring full **Arabic & English localization** (including RTL/LTR layout switching) using `easy_localization`.
 
----
+## Features
 
-## ✨ Features
+- **Gender Selection**: Toggle between Male and Female with highlighted active state.
+- **Height Slider**: Adjust height smoothly between `100 cm` and `250 cm`.
+- **Weight & Age Counters**: Increment/decrement controls with minimum value guard (`> 1`).
+- **Accurate BMI Calculation**: Calculates BMI (`weight / (height / 100)²`) and displays the result rounded to 1 decimal place.
+- **Color-Coded Categories & Advice**:
+  - **Underweight** (`< 18.5`) — Amber
+  - **Normal** (`18.5 – 24.9`) — Green
+  - **Overweight** (`25 – 29.9`) — Red
+  - **Obese** (`≥ 30`) — Red
+- **Multi-Language Support (EN / AR)**: Instant language switching from the AppBar translate button with automatic RTL/LTR adaptation.
+- **Scrollable Safe Layout**: Uses `SafeArea` and `SingleChildScrollView` for consistent rendering across screen sizes.
 
-- **Gender Selection:** Interactive Male & Female cards with active border highlighting.
-- **Height Adjustment:** Smooth slider ranging from `100 cm` to `250 cm`.
-- **Weight & Age Counters:** Reusable custom counter cards with increment and decrement controls.
-- **Instant BMI Calculation:** Calculates BMI accurately and categorizes results (*Underweight, Normal, Overweight, Obese*) with color-coded feedback and health advice.
-- **Responsive Layout:** Adapts cleanly to mobile devices and full-width web browsers using native Flutter layout widgets (`Expanded`, `SingleChildScrollView`, `SafeArea`).
+## Screenshots
 
----
-
-## 📱 Mobile Screenshots
-
-| Home Screen | Result Screen |
-| :---: | :---: |
-| <img src="responsive_design/screenshots/home_screen_mobile.png" width="280" alt="Home Screen Mobile"/> | <img src="responsive_design/screenshots/result_screen_mobile.png" width="280" alt="Result Screen Mobile"/> |
-
----
-
-## 💻 Web Screenshots
+### English (LTR)
 
 | Home Screen | Result Screen |
 | :---: | :---: |
-| <img src="responsive_design/screenshots/home_screen_web.png" width="420" alt="Home Screen Web"/> | <img src="responsive_design/screenshots/result_screen_web.png" width="420" alt="Result Screen Web"/> |
+| ![Home Screen (EN)](responsive_design/screenshots/home%20screen.png) | ![Result Screen (EN)](responsive_design/screenshots/result_screen.png) |
 
----
+### Arabic (RTL)
 
-## 🛠️ Tech Stack
+| الصفحة الرئيسية | صفحة النتيجة |
+| :---: | :---: |
+| ![الصفحة الرئيسية (AR)](responsive_design/screenshots/الصفحه%20الرئيسيه.png) | ![صفحة النتيجة (AR)](responsive_design/screenshots/صفحه%20النتيجه.png) |
 
-- **Framework:** Flutter
-- **Language:** Dart
-- **Architecture:** Separation of UI screens (`HomeScreen`, `ResultScreen`) and business logic (`BmiCalculator`)
+## Project Structure
 
+```text
+└── responsive_design/
+    ├── assets/
+    │   └── translations/
+    │       ├── ar.json          # Arabic translations
+    │       └── en.json          # English translations
+    ├── lib/
+    │   ├── main.dart            # App entry point & EasyLocalization setup
+    │   ├── home_screen.dart     # Input UI (SexCard, height slider, CounterCard)
+    │   ├── result_screen.dart   # BMI result & recommendation screen
+    │   └── bmi_calculator.dart  # BMI formula, category, color & description logic
+    ├── screenshots/             # App screenshots (EN & AR)
+    └── pubspec.yaml             # Dependencies & asset configuration
